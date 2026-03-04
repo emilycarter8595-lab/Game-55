@@ -87,9 +87,15 @@ struct MemoryMapView: View {
             HStack(spacing: 12) {
                 // Thumbnail
                 ZStack {
-                    Image(systemName: "waveform")
-                        .font(.system(size: 24))
-                        .foregroundColor(playing ? DesignSystem.Colors.pauseYellow : DesignSystem.Colors.accentRed)
+                    if let uiImage = vm.imageForSoundprint(soundprint) {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        Image(systemName: "waveform")
+                            .font(.system(size: 24))
+                            .foregroundColor(playing ? DesignSystem.Colors.pauseYellow : DesignSystem.Colors.accentRed)
+                    }
                 }
                 .frame(
                     width: DesignSystem.Spacing.thumbnailSize,
@@ -189,6 +195,9 @@ struct MemoryMapView: View {
         .padding(DesignSystem.Spacing.screenPadding)
         .background(playing ? DesignSystem.Colors.cardBgSolid : DesignSystem.Colors.cardBg)
         .cornerRadius(DesignSystem.Spacing.cardCornerRadius)
+        .onTapGesture {
+            router.push(.soundprintDetail(soundprint))
+        }
     }
 
     private func formatTime(_ time: TimeInterval) -> String {

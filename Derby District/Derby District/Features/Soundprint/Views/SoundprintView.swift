@@ -91,16 +91,12 @@ struct SoundprintView: View {
 
             Spacer()
 
-            if vm.isEditing {
-                Button {
-                    showDeleteConfirmation = true
-                } label: {
-                    Image(systemName: "trash")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(DesignSystem.Colors.accentRed)
-                }
-            } else {
-                Color.clear.frame(width: 24, height: 24)
+            Button {
+                showDeleteConfirmation = true
+            } label: {
+                Image(systemName: "trash")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(DesignSystem.Colors.accentRed)
             }
         }
         .padding(.horizontal, DesignSystem.Spacing.screenPadding)
